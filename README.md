@@ -16,7 +16,7 @@ This project serves as a sandbox for exploring various procedural generation alg
 
 - **Engine**: Godot Engine 4.x
 - **Language**: GDScript
-- **Art**: 2D Pixel Art / Tile-based rendering (currently using temporary assets/tilesheets)
+- **Art**: 2D Pixel Art / Tile-based rendering
 
 ## 🚀 Getting Started
 

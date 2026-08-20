@@ -1,0 +1,193 @@
+[gd_scene format=3 uid="uid://pgp0v1xoshdk"]
+
+[ext_resource type="Texture2D" uid="uid://ccflesekvx8pg" path="res://Characters/Knight/knight_f_hit_anim_f0.png" id="1_gt2ls"]
+[ext_resource type="Script" uid="uid://bhk12qj8x67cc" path="res://Scenes/player_2d.gd" id="1_pmt5n"]
+[ext_resource type="Texture2D" uid="uid://u38usvx8a1pm" path="res://Characters/Knight/knight_f_idle_anim_f0.png" id="2_pmt5n"]
+[ext_resource type="Texture2D" uid="uid://bks7curod6h6s" path="res://Characters/Knight/knight_f_idle_anim_f1.png" id="3_nj6as"]
+[ext_resource type="Texture2D" uid="uid://bu7wpge3ncmh3" path="res://Characters/Knight/knight_f_idle_anim_f2.png" id="4_5s8kx"]
+[ext_resource type="Texture2D" uid="uid://dm0dflo3txwf7" path="res://Characters/Knight/knight_f_idle_anim_f3.png" id="5_4apft"]
+[ext_resource type="Texture2D" uid="uid://bya2nyr62blye" path="res://Characters/Knight/knight_f_run_anim_f0.png" id="6_11ge5"]
+[ext_resource type="Texture2D" uid="uid://bw81w5v7mi54r" path="res://Characters/Knight/knight_f_run_anim_f1.png" id="7_pmtr7"]
+[ext_resource type="Texture2D" uid="uid://cweyy5cu47dei" path="res://Characters/Knight/knight_f_run_anim_f2.png" id="8_oy4pt"]
+[ext_resource type="Texture2D" uid="uid://csxep1cpk3smn" path="res://Characters/Knight/knight_f_run_anim_f3.png" id="9_ukfft"]
+[ext_resource type="Texture2D" uid="uid://deoecjmi5wq14" path="res://Characters/Weapons/weapon_anime_sword.png" id="11_nj6as"]
+[ext_resource type="Script" uid="uid://cvurcg4sdsfek" path="res://weapon.gd" id="12_5s8kx"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fktmf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_gt2ls")
+}],
+"loop": 1,
+"name": &"hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_pmt5n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_nj6as")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_5s8kx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_4apft")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_11ge5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_pmtr7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_oy4pt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ukfft")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 12.0
+}]
+
+[sub_resource type="Animation" id="Animation_4apft"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.4660029]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.5)]
+}
+
+[sub_resource type="Animation" id="Animation_5s8kx"]
+resource_name = "slash"
+length = 0.3
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(0.5, -2),
+"update": 0,
+"values": [0.4660029, 2.4818583]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(0.4, 0.475)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../..")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.05),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"spawn_slash"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_11ge5"]
+resource_name = "slash_rev"
+length = 0.65
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.65),
+"transitions": PackedFloat32Array(-2, -2, 0.5),
+"update": 0,
+"values": [2.4818583, 2.4818583, 0.4660029]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.65),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [Vector2(0.4, 0.475), Vector2(0.5, 0.5)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4apft"]
+_data = {
+&"RESET": SubResource("Animation_4apft"),
+&"slash": SubResource("Animation_5s8kx"),
+&"slash_rev": SubResource("Animation_11ge5")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fktmf"]
+size = Vector2(46, 18)
+
+[node name="Player2d" type="Node2D" unique_id=594727389]
+script = ExtResource("1_pmt5n")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1644132336]
+position = Vector2(1, 0)
+sprite_frames = SubResource("SpriteFrames_fktmf")
+animation = &"idle"
+
+[node name="weapon" type="Sprite2D" parent="AnimatedSprite2D" unique_id=225645005]
+position = Vector2(0.7500005, 8.5)
+rotation = 0.4660029
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("11_nj6as")
+offset = Vector2(0.15115833, -13.485972)
+script = ExtResource("12_5s8kx")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatedSprite2D/weapon" unique_id=2116415187]
+libraries/ = SubResource("AnimationLibrary_4apft")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1783387618]
+position = Vector2(1, 47)
+shape = SubResource("RectangleShape2D_fktmf")
+
+[connection signal="animation_finished" from="AnimatedSprite2D/weapon/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
