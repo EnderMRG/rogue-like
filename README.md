@@ -1,48 +1,93 @@
 # Godot Roguelike 🗡️
 
-A personal game development project focused on creating an action roguelite experience with robust procedural level generation, built using the Godot Engine. 
+A 2D top-down action roguelike built using the Godot Engine 4.x. 
 
-This project serves as a sandbox for exploring various procedural generation algorithms (such as cellular automata, BSP trees, or drunken walk), real-time combat mechanics, and building a modular, scalable architecture in Godot.
+This project explores procedural dungeon generation algorithms, responsive real-time 2D combat mechanics, and a modular architecture in Godot using GDScript.
 
-## ✨ Features (In Development)
+---
 
-- **Procedural Level Generation**: Unique dungeon layouts, rooms, and corridors every time you play.
-- **Real-Time Combat**: Fast-paced action combat with free movement.
-- **Entity Component System (ECS) Architecture**: (Planned) Using Godot's node system to flexibly manage enemies, items, and the player.
-- **Fog of War & Line of Sight**: Dynamic line-of-sight mechanics to keep exploration tense and exciting.
-- **Loot & Inventory System**: Discover weapons, armor, and consumables scattered throughout the depths.
+## ✨ Features
+
+### Implemented
+- **Smooth 2D Movement**: 8-directional player movement with responsive velocity scaling and state animations (`idle`, `run`).
+- **Dynamic Aiming & Orientation**:
+  - Player sprite and equipped weapon dynamically face movement direction.
+  - Directional attack aiming: attacks instantly align towards the mouse pointer even while moving, temporarily locking orientation during the swing and cleanly reverting back to movement direction post-attack.
+- **Weapon & Attack Mechanics**:
+  - Animated sword slash with forward strike and recovery frames (`slash`, `slash_rev`).
+  - Projectile sword slash wave (`sword_slash`) spawned and aimed towards the mouse cursor.
+  - Configurable slash timing, projectile speed, and weapon damage parameters via exported properties.
+- **16x16 Pixel Art Tilemap**: Configured tile-based level environment.
+
+### In Development / Planned
+- **Procedural Level Generation**: Room-and-corridor generation, cellular automata, or BSP-based dungeon layouts.
+- **Enemy AI & Spawning**: State machine-driven enemy behaviors (patrol, chase, attack) and encounter scaling.
+- **Hitboxes, Hurtboxes & Damage**: Complete health, damage calculation, and knockback systems.
+- **Fog of War / Line of Sight**: Dynamic lighting and field of view for exploration.
+- **Loot & Equipment System**: Weapon varieties, passives, and item pickups.
+
+---
 
 ## 🛠️ Tech Stack
 
 - **Engine**: Godot Engine 4.x
 - **Language**: GDScript
-- **Art**: 2D Pixel Art / Tile-based rendering
+- **Art Style**: 2D Pixel Art (16x16 tile-based)
 
-## 🚀 Getting Started
-
-To run this project locally:
-
-1. Download and install [Godot Engine](https://godotengine.org/).
-2. Clone this repository to your local machine.
-3. Open Godot and click on **Import**.
-4. Navigate to the cloned folder and select the `project.godot` file.
-5. Press the **Play** button (or `F5`) in the top right corner of the Godot editor to run the game.
+---
 
 ## 🎮 Controls
 
-*Controls are currently a work in progress and subject to change.*
+| Action | Input |
+| :--- | :--- |
+| **Movement** | `W`, `A`, `S`, `D` / Arrow Keys |
+| **Aim** | Mouse Position |
+| **Attack (Slash)** | Left Mouse Button / `Attack` Action |
 
-- **W/A/S/D** or **Arrow Keys**: Move character
-- **Mouse**: Aim and Attack
+---
+
+## 📂 Project Structure
+
+```text
+├── Characters/         # Character sprites and weapon textures
+├── Scenes/             # Scene files and core scripts (player, level)
+│   ├── level.tscn      # Main dungeon/level scene
+│   └── player_2d.gd    # Player movement and attack logic
+├── Tileset/            # Tilemaps and tileset definitions
+├── player_2d.tscn      # Player scene tree (sprite, weapon, animation player)
+├── sword_slash.tscn    # Slash projectile scene with Area2D hitbox & animations
+├── sword_slash.gd      # Slash projectile movement & lifecycle
+└── project.godot       # Godot project configuration
+```
+
+---
+
+## 🚀 Getting Started
+
+1. Download and install [Godot Engine 4.x](https://godotengine.org/).
+2. Clone this repository:
+   ```bash
+   git clone https://github.com/EnderMRG/rogue-like.git
+   ```
+3. Open Godot and select **Import**.
+4. Browse to the cloned directory and open `project.godot`.
+5. Press **F5** (or click the **Play** button in the top right) to run the game.
+
+---
 
 ## 🗺️ Roadmap
 
-- [x] Basic project setup
-- [ ] Implement free movement and physics
-- [ ] Basic room and corridor generation
-- [ ] Enemy AI 
-- [ ] Combat calculations and health system
+- [x] Basic project setup & configuration
+- [x] 2D Player movement & animation states (`idle`, `run`)
+- [x] Mouse-directed sword attack & slash wave projectile system
+- [x] Synchronized character & weapon flipping logic
+- [ ] Hitbox / Hurtbox damage pipeline & health system
+- [ ] Procedural room & corridor dungeon generation
+- [ ] Enemy pathfinding & AI behaviors
+- [ ] Inventory, loot drops, and passive items
+
+---
 
 ## 🤝 Contributing
 
-This is currently a personal learning project, but feedback, advice, and suggestions are always welcome! Feel free to open an issue if you spot any bugs or have ideas for improvements.
+This is a personal game development learning project. Feedback, suggestions, and ideas are welcome! Feel free to open an issue or submit a pull request.
