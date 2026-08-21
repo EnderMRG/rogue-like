@@ -21,15 +21,20 @@ func _ready() -> void:
 	update_heart_display()
 
 
+const game_over_preload = preload("res://Scenes/game_over.tscn")
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_P:
+		if event.keycode == KEY_P and health > 0:
 			take_damage(1)
 
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if health <= 0:
+		return
+		
 	var input_direction = Input.get_vector("Left", "Right", "Up", "Down")
 	if input_direction:
 		position += input_direction*speed*delta
@@ -90,9 +95,22 @@ func take_damage(amount: int = 1, damage_source_pos: Vector2 = Vector2.ZERO) -> 
 	var flash_tween = create_tween()
 	flash_tween.tween_property(animated_sprite, "modulate", Color.WHITE, 0.2)
 	
+	# 3. Check for Game Over when health is depleted
+	if health <= 0:
+		can_slash = false
+		await get_tree().create_timer(0.4).timeout
+		show_game_over()
+		return
+	
 	# Hold hit animation frame for 0.2s then release movement animation
 	await get_tree().create_timer(0.2).timeout
 	is_hurt = false
+
+
+func show_game_over() -> void:
+	var game_over_scene = game_over_preload.instantiate()
+	get_tree().current_scene.add_child(game_over_scene)
+
 
 
 func update_heart_display() -> void:
