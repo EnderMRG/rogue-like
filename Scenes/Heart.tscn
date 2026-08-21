@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://40pkurpc7ii4"]
+
+[ext_resource type="Texture2D" uid="uid://dvtv3bgoumfvq" path="res://heart/ui_heart_full.png" id="1_j5vpe"]
+[ext_resource type="Texture2D" uid="uid://jc0g378cuimm" path="res://heart/ui_heart_half.png" id="2_okyln"]
+[ext_resource type="Texture2D" uid="uid://bd7moqyqtpxia" path="res://heart/ui_heart_empty.png" id="3_71wxp"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u1jo6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_j5vpe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_okyln")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_71wxp")
+}],
+"loop": false,
+"name": &"Dmg",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_71wxp")
+}],
+"loop": true,
+"name": &"Empty",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_j5vpe")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=344011940]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_u1jo6")
+animation = &"Idle"
+

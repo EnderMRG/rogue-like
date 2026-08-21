@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://b8cp0j7xl26sj"]
+[gd_scene format=3 uid="uid://b8om6bmj5diol"]
 
-[ext_resource type="Script" uid="uid://cwhmb4f6uwjxq" path="res://sword_slash.gd" id="1_cl6ki"]
+[ext_resource type="Script" path="res://Scenes/sword_slash.gd" id="1_cl6ki"]
 [ext_resource type="Texture2D" uid="uid://by1nlfmwedwmx" path="res://Characters/Weapons/slash.png" id="2_p54ft"]
 
 [sub_resource type="Animation" id="Animation_20rp4"]

@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://pgp0v1xoshdk"]
+[gd_scene format=3 uid="uid://cr5myhsjdntnc"]
 
 [ext_resource type="Texture2D" uid="uid://ccflesekvx8pg" path="res://Characters/Knight/knight_f_hit_anim_f0.png" id="1_gt2ls"]
 [ext_resource type="Script" uid="uid://bhk12qj8x67cc" path="res://Scenes/player_2d.gd" id="1_pmt5n"]
@@ -11,7 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://cweyy5cu47dei" path="res://Characters/Knight/knight_f_run_anim_f2.png" id="8_oy4pt"]
 [ext_resource type="Texture2D" uid="uid://csxep1cpk3smn" path="res://Characters/Knight/knight_f_run_anim_f3.png" id="9_ukfft"]
 [ext_resource type="Texture2D" uid="uid://deoecjmi5wq14" path="res://Characters/Weapons/weapon_anime_sword.png" id="11_nj6as"]
-[ext_resource type="Script" uid="uid://cvurcg4sdsfek" path="res://weapon.gd" id="12_5s8kx"]
+[ext_resource type="Script" uid="uid://cvurcg4sdsfek" path="res://Scenes/weapon.gd" id="12_5s8kx"]
+[ext_resource type="PackedScene" uid="uid://40pkurpc7ii4" path="res://Scenes/Heart.tscn" id="13_jxdfa"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_fktmf"]
 animations = [{
@@ -165,7 +166,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fktmf"]
-size = Vector2(46, 18)
+size = Vector2(13, 6)
 
 [node name="Player2d" type="Node2D" unique_id=594727389]
 script = ExtResource("1_pmt5n")
@@ -187,7 +188,45 @@ script = ExtResource("12_5s8kx")
 libraries/ = SubResource("AnimationLibrary_4apft")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1783387618]
-position = Vector2(1, 47)
+position = Vector2(1, 10)
 shape = SubResource("RectangleShape2D_fktmf")
+
+[node name="HealthBar" type="CanvasLayer" parent="." unique_id=1556981874]
+follow_viewport_enabled = false
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HealthBar" unique_id=862179315]
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 290.0
+offset_bottom = 80.0
+theme_override_constants/separation = 16
+
+[node name="heart" type="Control" parent="HealthBar/HBoxContainer" unique_id=1938374172]
+custom_minimum_size = Vector2(52, 48)
+layout_mode = 2
+
+[node name="AnimatedSprite2D" parent="HealthBar/HBoxContainer/heart" unique_id=344011940 instance=ExtResource("13_jxdfa")]
+position = Vector2(26, 24)
+
+[node name="heart2" type="Control" parent="HealthBar/HBoxContainer" unique_id=1268323214]
+custom_minimum_size = Vector2(52, 48)
+layout_mode = 2
+
+[node name="AnimatedSprite2D" parent="HealthBar/HBoxContainer/heart2" unique_id=908609455 instance=ExtResource("13_jxdfa")]
+position = Vector2(26, 24)
+
+[node name="heart3" type="Control" parent="HealthBar/HBoxContainer" unique_id=1841283262]
+custom_minimum_size = Vector2(52, 48)
+layout_mode = 2
+
+[node name="AnimatedSprite2D" parent="HealthBar/HBoxContainer/heart3" unique_id=1531659247 instance=ExtResource("13_jxdfa")]
+position = Vector2(26, 24)
+
+[node name="heart4" type="Control" parent="HealthBar/HBoxContainer" unique_id=488943766]
+custom_minimum_size = Vector2(52, 48)
+layout_mode = 2
+
+[node name="AnimatedSprite2D" parent="HealthBar/HBoxContainer/heart4" unique_id=1257007760 instance=ExtResource("13_jxdfa")]
+position = Vector2(26, 24)
 
 [connection signal="animation_finished" from="AnimatedSprite2D/weapon/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

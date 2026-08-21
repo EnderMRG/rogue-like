@@ -50,13 +50,18 @@ This project explores procedural dungeon generation algorithms, responsive real-
 
 ```text
 ├── Characters/         # Character sprites and weapon textures
-├── Scenes/             # Scene files and core scripts (player, level)
+├── heart/              # Heart UI textures
+├── Scenes/             # Scene files and core scripts
+│   ├── Heart.tscn      # Heart UI scene
 │   ├── level.tscn      # Main dungeon/level scene
-│   └── player_2d.gd    # Player movement and attack logic
+│   ├── player_2d.gd    # Player movement and attack logic
+│   ├── player_2d.tscn  # Player scene tree (sprite, weapon, animation player)
+│   ├── sword_slash.gd  # Slash projectile movement & lifecycle
+│   ├── sword_slash.tscn# Slash projectile scene with Area2D hitbox & animations
+│   ├── weapon.gd       # Weapon script
+│   ├── player.gd       # Prototype player script
+│   └── player.tscn     # Prototype player scene
 ├── Tileset/            # Tilemaps and tileset definitions
-├── player_2d.tscn      # Player scene tree (sprite, weapon, animation player)
-├── sword_slash.tscn    # Slash projectile scene with Area2D hitbox & animations
-├── sword_slash.gd      # Slash projectile movement & lifecycle
 └── project.godot       # Godot project configuration
 ```
 
