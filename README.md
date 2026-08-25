@@ -17,12 +17,13 @@ This project explores procedural dungeon generation algorithms, responsive real-
   - Animated sword slash with forward strike and recovery frames (`slash`, `slash_rev`).
   - Projectile sword slash wave (`sword_slash`) spawned and aimed towards the mouse cursor.
   - Configurable slash timing, projectile speed, and weapon damage parameters via exported properties.
+- **Hitboxes, Hurtboxes & Damage**: Complete health UI (Heart UI for player, dynamic progress bars for enemies), damage calculation, weapon area detection, and knockback systems.
+- **Enemy AI & Behaviors**: Basic enemy AI including player detection Area2Ds, chasing, taking damage, and idle states (e.g., Goblin).
 - **16x16 Pixel Art Tilemap**: Configured tile-based level environment.
 
 ### In Development / Planned
 - **Procedural Level Generation**: Room-and-corridor generation, cellular automata, or BSP-based dungeon layouts.
-- **Enemy AI & Spawning**: State machine-driven enemy behaviors (patrol, chase, attack) and encounter scaling.
-- **Hitboxes, Hurtboxes & Damage**: Complete health, damage calculation, and knockback systems.
+- **Advanced Enemy Encounters**: Spawning systems, varied enemy types, and encounter scaling.
 - **Fog of War / Line of Sight**: Dynamic lighting and field of view for exploration.
 - **Loot & Equipment System**: Weapon varieties, passives, and item pickups.
 
@@ -54,6 +55,8 @@ This project explores procedural dungeon generation algorithms, responsive real-
 ├── Scenes/             # Scene files and core scripts
 │   ├── Heart.tscn      # Heart UI scene
 │   ├── level.tscn      # Main dungeon/level scene
+│   ├── goblin.gd       # Goblin AI, health, and damage logic
+│   ├── goblin.tscn     # Goblin enemy scene
 │   ├── player_2d.gd    # Player movement and attack logic
 │   ├── player_2d.tscn  # Player scene tree (sprite, weapon, animation player)
 │   ├── sword_slash.gd  # Slash projectile movement & lifecycle
@@ -86,9 +89,10 @@ This project explores procedural dungeon generation algorithms, responsive real-
 - [x] 2D Player movement & animation states (`idle`, `run`)
 - [x] Mouse-directed sword attack & slash wave projectile system
 - [x] Synchronized character & weapon flipping logic
-- [ ] Hitbox / Hurtbox damage pipeline & health system
+- [x] Hitbox / Hurtbox damage pipeline & health system
+- [x] Basic Enemy AI behaviors (chasing, idle, damage)
 - [ ] Procedural room & corridor dungeon generation
-- [ ] Enemy pathfinding & AI behaviors
+- [ ] Advanced Enemy pathfinding & Spawning
 - [ ] Inventory, loot drops, and passive items
 
 ---

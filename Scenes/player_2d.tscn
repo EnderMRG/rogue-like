@@ -172,7 +172,7 @@ size = Vector2(13, 6)
 script = ExtResource("1_pmt5n")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1644132336]
-position = Vector2(1, 0)
+position = Vector2(1, -11)
 sprite_frames = SubResource("SpriteFrames_fktmf")
 animation = &"idle"
 
@@ -187,12 +187,14 @@ script = ExtResource("12_5s8kx")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatedSprite2D/weapon" unique_id=2116415187]
 libraries/ = SubResource("AnimationLibrary_4apft")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1783387618]
-position = Vector2(1, 10)
+[node name="Area2D" type="Area2D" parent="." unique_id=1745664180]
+collision_layer = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1783387618]
+position = Vector2(1, 0)
 shape = SubResource("RectangleShape2D_fktmf")
 
 [node name="HealthBar" type="CanvasLayer" parent="." unique_id=1556981874]
-follow_viewport_enabled = false
 
 [node name="HBoxContainer" type="HBoxContainer" parent="HealthBar" unique_id=862179315]
 offset_left = 30.0

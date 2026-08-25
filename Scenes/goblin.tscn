@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dot4e70ypq685"]
 
+[ext_resource type="Script" uid="uid://dcg77enne7bwl" path="res://Scenes/goblin.gd" id="1_ep384"]
 [ext_resource type="Texture2D" uid="uid://dpxctt8qp6kj" path="res://Characters/goblin/goblin_idle_anim_f0.png" id="1_o6mmh"]
 [ext_resource type="Texture2D" uid="uid://d1yod6yutcc6p" path="res://Characters/goblin/goblin_idle_anim_f1.png" id="2_ep384"]
 [ext_resource type="Texture2D" uid="uid://5iprowtlphjw" path="res://Characters/goblin/goblin_idle_anim_f2.png" id="3_ajbjq"]
@@ -46,17 +47,52 @@ animations = [{
 "speed": 7.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fktmf"]
-size = Vector2(10, 10)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_red"]
+bg_color = Color(0.9, 0.1, 0.1, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o6mmh"]
+radius = 74.02702
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_685e6"]
+size = Vector2(10, 4)
 
 [node name="Goblin" type="Node2D" unique_id=926856856]
+script = ExtResource("1_ep384")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=571902189]
+position = Vector2(0, 2)
 sprite_frames = SubResource("SpriteFrames_fktmf")
 animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -7.1)
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=2389147]
+offset_left = -10.0
+offset_top = -18.0
+offset_right = 10.0
+offset_bottom = -14.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_red")
+max_value = 5.0
+value = 5.0
+show_percentage = false
 
 [node name="detection_area" type="Area2D" parent="." unique_id=1572641531]
+visible = false
+collision_layer = 2
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="detection_area" unique_id=1329402945]
-position = Vector2(1, 3)
-shape = SubResource("RectangleShape2D_fktmf")
+position = Vector2(0, 3)
+shape = SubResource("CircleShape2D_o6mmh")
+
+[node name="hitbox" type="Area2D" parent="." unique_id=221948384]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=1939380877]
+position = Vector2(1, -1)
+shape = SubResource("RectangleShape2D_685e6")
+
+[connection signal="area_entered" from="detection_area" to="." method="_on_detection_area_area_entered"]
+[connection signal="area_exited" from="detection_area" to="." method="_on_detection_area_area_exited"]
+[connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]
